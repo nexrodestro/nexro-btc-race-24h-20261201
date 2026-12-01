@@ -46,3 +46,21 @@ single-entry dip/breakout riders score +$37–43 while buy-and-hold scores
 - `main.py` — the bot (Python 3.13, stdlib only via the vendored shim).
 - `vendor/makefun_bars.py` — byte-identical copy of the kit SDK shim.
 - `LICENSE` — MIT.
+
+## Verification
+
+DIP+BREAKOUT v1, verified with the kit's official `grade-local` (driver
+process, worktree), run twice with identical results:
+
+- Dev net PnL **+$44.89**, 3 trades, 0 rejected, max drawdown 0.81%,
+  fees $0.82, win rate 1.0, exposure 0.62. At 2x fees: +$44.05.
+- Deterministic: two grade-local runs, identical action_log_sha256
+  `75670b297c29281df0bbcce0f56a8d506551100503b4961f75d90eb81c53e3a7`.
+- Dataset sha256
+  `93c3a2c82e875ba479b9993b1a227de715f78d4d63c3eeaeb6643dd500b4ea4d`
+  (matches the live leaderboard's dataset).
+
+Stress, same design, other windows: rolling 360-bar slices of dev give
+PnL median +$3.36, 12/19 slices positive; older full windows −$9.46
+(17 Nov), −$0.34 (18 Nov), +$30.12 (29 Nov). Fine grid around the
+champion is a plateau: dip 110–160 bp all give +$44.89, not a spike.
